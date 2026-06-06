@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Modul STEM — Transformasi Geometri Kelas 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --aksen:#00C896;--aksen2:#0066FF;--aksen3:#FF6B35;--aksen4:#9B59B6;
+  --gelap:#0A0E1A;--gelap2:#111827;--gelap3:#1C2333;--gelap4:#232B3E;
+  --teks:#E8EDF5;--teks2:#9CAABB;--teks3:#5A6A7E;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --radius:14px;--radius-sm:8px;
+  --font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--gelap);color:var(--teks);min-height:100vh;line-height:1.6}
+a{color:var(--aksen);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── HEADER ── */
+.site-header{background:linear-gradient(135deg,#070C18 0%,#0D1626 60%,#0A1A2E 100%);border-bottom:1px solid var(--border2);padding:0;position:sticky;top:0;z-index:200}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{background:linear-gradient(135deg,var(--aksen),var(--aksen2));width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.logo-text{font-size:15px;font-weight:700;color:var(--teks)}
+.logo-sub{font-size:11px;color:var(--teks2);font-family:var(--mono)}
+.header-tags{display:flex;gap:6px;flex-wrap:wrap}
+.htag{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:20px;border:1px solid var(--border2);color:var(--teks2)}
+.htag.green{border-color:rgba(0,200,150,0.3);color:var(--aksen)}
+.htag.blue{border-color:rgba(0,102,255,0.3);color:#60A5FA}
+
+/* ── NAV ── */
+.nav-wrap{overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--border)}
+.nav-wrap::-webkit-scrollbar{display:none}
+.main-nav{display:flex;padding:0 20px;gap:2px;min-width:max-content}
+.nav-item{display:flex;align-items:center;gap:6px;padding:12px 16px;font-size:13px;font-weight:600;color:var(--teks2);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;font-family:var(--font)}
+.nav-item:hover{color:var(--teks);background:rgba(255,255,255,0.04)}
+.nav-item.active{color:var(--aksen);border-bottom-color:var(--aksen)}
+.nav-icon{font-size:15px}
+
+/* ── LAYOUT ── */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:960px;margin:0 auto;padding:28px 20px}
+
+/* ── HERO SECTION ── */
+.hero{background:linear-gradient(135deg,#070C18,#0D1626);border:1px solid var(--border2);border-radius:var(--radius);padding:36px 32px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,200,150,0.06),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:250px;height:250px;background:radial-gradient(circle,rgba(0,102,255,0.05),transparent 70%);pointer-events:none}
+.hero-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.pill{font-family:var(--mono);font-size:11px;padding:4px 12px;border-radius:20px;font-weight:600}
+.pill-green{background:rgba(0,200,150,0.12);border:1px solid rgba(0,200,150,0.3);color:var(--aksen)}
+.pill-blue{background:rgba(0,102,255,0.12);border:1px solid rgba(0,102,255,0.3);color:#60A5FA}
+.pill-orange{background:rgba(255,107,53,0.12);border:1px solid rgba(255,107,53,0.3);color:#FB923C}
+.pill-purple{background:rgba(155,89,182,0.12);border:1px solid rgba(155,89,182,0.3);color:#C084FC}
+.hero h1{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;line-height:1.2;margin-bottom:10px;color:var(--teks)}
+.hero p{color:var(--teks2);font-size:15px;line-height:1.7;max-width:640px}
+.hero-stats{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:1.8rem;font-weight:700;color:var(--aksen);font-family:var(--mono);line-height:1}
+.stat-label{font-size:11px;color:var(--teks3);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── CARDS ── */
+.card{background:var(--gelap3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.ci-green{background:rgba(0,200,150,0.15)}
+.ci-blue{background:rgba(0,102,255,0.15)}
+.ci-orange{background:rgba(255,107,53,0.15)}
+.ci-purple{background:rgba(155,89,182,0.15)}
+.card-title{font-size:15px;font-weight:700;color:var(--teks)}
+.card-sub{font-size:12px;color:var(--teks3)}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+
+/* ── STEM PROJECT CARDS ── */
+.stem-card{background:var(--gelap3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.stem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0}
+.stem-card.green::before{background:linear-gradient(90deg,var(--aksen),#00E5B0)}
+.stem-card.blue::before{background:linear-gradient(90deg,var(--aksen2),#60A5FA)}
+.stem-card.orange::before{background:linear-gradient(90deg,var(--aksen3),#FBA94C)}
+.stem-card.purple::before{background:linear-gradient(90deg,var(--aksen4),#E879F9)}
+.stem-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.3)}
+.stem-card h3{font-size:14px;font-weight:700;color:var(--teks);margin:10px 0 6px}
+.stem-card p{font-size:12px;color:var(--teks2);line-height:1.6}
+.stem-context{font-family:var(--mono);font-size:10px;color:var(--teks3);margin-top:10px;padding-top:8px;border-top:1px solid var(--border)}
+
+/* ── FORMULA ── */
+.formula{background:var(--gelap2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:16px 20px;font-family:var(--mono);font-size:15px;color:var(--aksen);text-align:center;margin:12px 0;line-height:2}
+.formula small{display:block;font-size:11px;color:var(--teks3);margin-top:6px;font-family:var(--font)}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--gelap2);color:var(--teks2);padding:10px 14px;text-align:left;font-weight:600;border-bottom:1px solid var(--border2);font-size:12px;text-transform:uppercase;letter-spacing:0.4px}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--teks);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,0.025)}
+.td-code{font-family:var(--mono);color:var(--aksen);font-size:12px}
+.td-result{font-family:var(--mono);color:#60A5FA;font-weight:600}
+
+/* ── INFO BOXES ── */
+.info{border-radius:var(--radius-sm);padding:12px 16px;margin:10px 0;display:flex;gap:10px;font-size:13px;line-height:1.6}
+.info-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.info.tip{background:rgba(0,200,150,0.08);border-left:3px solid var(--aksen);color:#A7F3D0}
+.info.note{background:rgba(0,102,255,0.08);border-left:3px solid var(--aksen2);color:#BFDBFE}
+.info.warn{background:rgba(255,107,53,0.08);border-left:3px solid var(--aksen3);color:#FED7AA}
+.info.stem{background:rgba(155,89,182,0.08);border-left:3px solid var(--aksen4);color:#E9D5FF}
+
+/* ── STEPS ── */
+.steps{list-style:none;padding:0}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-n{width:26px;height:26px;border-radius:50%;background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.3);color:var(--aksen);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:var(--mono)}
+.step-body{font-size:13px;color:var(--teks2);line-height:1.6}
+.step-body strong{color:var(--teks)}
+
+/* ── EMBED ── */
+.embed-wrap{border-radius:var(--radius);overflow:hidden;background:var(--gelap2);border:1px solid var(--border2);margin:14px 0}
+.embed-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--gelap2);border-bottom:1px solid var(--border)}
+.embed-dot{width:8px;height:8px;border-radius:50%}
+.embed-label-text{font-family:var(--mono);font-size:11px;color:var(--teks3);margin-left:4px}
+.embed-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;font-weight:600}
+.yt-badge{background:#FF0000;color:#fff}
+.gg-badge{background:#5C6BC0;color:#fff}
+.gf-badge{background:#0F9D58;color:#fff}
+.embed-yt{padding-bottom:56.25%;position:relative;height:0;background:#000}
+.embed-yt iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.embed-gg iframe{width:100%;height:440px;border:none;display:block}
+.embed-gf iframe{width:100%;height:520px;border:none;display:block}
+
+/* ── INTERACTIVE CALCULATOR ── */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+@media(max-width:600px){.calc-grid{grid-template-columns:1fr}}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;font-size:12px;color:var(--teks2);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;font-family:var(--mono)}
+.input-group input,.input-group select{width:100%;background:var(--gelap2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:9px 13px;color:var(--teks);font-family:var(--font);font-size:14px;transition:border-color .2s}
+.input-group input:focus,.input-group select:focus{outline:none;border-color:var(--aksen)}
+.input-group select option{background:var(--gelap2)}
+.result-box{background:var(--gelap2);border:1px solid rgba(0,200,150,0.3);border-radius:var(--radius-sm);padding:16px;margin:12px 0;font-family:var(--mono);font-size:14px;min-height:60px}
+.result-title{font-size:11px;color:var(--teks3);margin-bottom:6px;font-family:var(--font);text-transform:uppercase;letter-spacing:0.5px}
+.result-val{color:var(--aksen);font-size:16px;font-weight:600}
+.result-detail{color:var(--teks2);font-size:12px;margin-top:4px}
+
+/* ── BTN ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:var(--radius-sm);border:none;font-family:var(--font);font-weight:700;font-size:14px;cursor:pointer;transition:all .2s}
+.btn-primary{background:linear-gradient(135deg,var(--aksen),#00A87A);color:#000}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-secondary{background:var(--gelap4);border:1px solid var(--border2);color:var(--teks)}
+.btn-secondary:hover{background:var(--gelap3);border-color:var(--aksen)}
+.btn-sm{padding:7px 14px;font-size:13px}
+
+/* ── QUIZ ── */
+.quiz-wrap{margin-bottom:20px}
+.quiz-num{font-family:var(--mono);font-size:11px;color:var(--teks3);margin-bottom:6px;text-transform:uppercase}
+.quiz-q{font-size:15px;color:var(--teks);margin-bottom:12px;font-weight:600;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--gelap2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;color:var(--teks2);transition:all .2s}
+.opt:hover{border-color:var(--border2);color:var(--teks);background:var(--gelap4)}
+.opt.selected{border-color:var(--aksen2);background:rgba(0,102,255,0.1);color:var(--teks)}
+.opt.correct{border-color:var(--aksen);background:rgba(0,200,150,0.1);color:#A7F3D0}
+.opt.wrong{border-color:#EF4444;background:rgba(239,68,68,0.08);color:#FCA5A5}
+.opt-key{width:24px;height:24px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;font-family:var(--mono)}
+
+/* ── PROGRESS ── */
+.progress-wrap{margin-bottom:16px}
+.progress-bar{height:4px;background:var(--gelap4);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--aksen),var(--aksen2));border-radius:2px;transition:width .5s ease}
+.progress-text{font-size:12px;color:var(--teks3);margin-top:5px;font-family:var(--mono)}
+
+/* ── SCORE ── */
+.score-hero{background:var(--gelap3);border:1px solid var(--border2);border-radius:var(--radius);padding:36px;text-align:center;margin-bottom:20px}
+.score-circle{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--aksen) var(--p),var(--gelap4) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;position:relative}
+.score-inner{width:86px;height:86px;border-radius:50%;background:var(--gelap3);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:1.8rem;font-weight:700;color:var(--aksen);font-family:var(--mono);line-height:1}
+.score-label{font-size:10px;color:var(--teks3)}
+
+/* ── SITES GUIDE ── */
+.guide-step{background:var(--gelap3);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start}
+.guide-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--aksen),var(--aksen2));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#000;flex-shrink:0;font-family:var(--mono)}
+.guide-body h3{font-size:14px;font-weight:700;color:var(--teks);margin-bottom:6px}
+.guide-body p{font-size:13px;color:var(--teks2);line-height:1.6}
+.code-block{background:var(--gelap2);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px 16px;font-family:var(--mono);font-size:12px;color:#93C5FD;margin-top:10px;overflow-x:auto;white-space:pre}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-size:18px;font-weight:700;color:var(--teks);margin:24px 0 14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sec-title::after{content:'';flex:1}
+
+/* ── MATERI TABS ── */
+.materi-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.m-tab{padding:8px 16px;border-radius:var(--radius-sm);border:1px solid var(--border2);background:var(--gelap3);font-size:13px;font-weight:600;cursor:pointer;color:var(--teks2);transition:all .2s;font-family:var(--font)}
+.m-tab:hover{border-color:var(--aksen);color:var(--teks)}
+.m-tab.active{border-color:var(--aksen);background:rgba(0,200,150,0.1);color:var(--aksen)}
+.m-panel{display:none}
+.m-panel.active{display:block;animation:fadeIn .25s}
+
+/* ── CONTEXT REAL ── */
+.context-banner{background:linear-gradient(135deg,rgba(0,200,150,0.06),rgba(0,102,255,0.06));border:1px solid rgba(0,200,150,0.2);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;display:flex;gap:12px}
+.context-icon{font-size:24px;flex-shrink:0}
+.context-body h4{font-size:13px;font-weight:700;color:var(--aksen);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px;font-family:var(--mono)}
+.context-body p{font-size:13px;color:var(--teks2);line-height:1.6}
+
+/* ── LINK LIST ── */
+.link-list{list-style:none;padding:0}
+.link-list li{padding:10px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;font-size:13px;color:var(--teks2)}
+.link-list li:last-child{border-bottom:none}
+.link-list li a{color:var(--aksen2);font-weight:600}
+.lnum{width:22px;height:22px;border-radius(50%);background:var(--gelap2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--mono);color:var(--teks3);flex-shrink:0}
+
+@media(max-width:600px){
+  .hero{padding:24px 18px}
+  .container{padding:20px 14px}
+  .header-top{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-badge">📐</div>
+      <div>
+        <div class="logo-text">E-Modul STEM · Transformasi Geometri</div>
+        <div class="logo-sub">Kelas 9 SMP · Pendekatan Science-Technology-Engineering-Math</div>
+      </div>
+    </div>
+    <div class="header-tags">
+      <span class="htag green">GeoGebra ✓</span>
+      <span class="htag blue">YouTube ✓</span>
+      <span class="htag">Google Forms ✓</span>
+      <span class="htag">HOTS ✓</span>
+    </div>
+  </div>
+  <nav class="nav-wrap">
+    <div class="main-nav">
+      <button class="nav-item active" onclick="gotoPage('beranda')"><span class="nav-icon">🏠</span>Beranda</button>
+      <button class="nav-item" onclick="gotoPage('stem')"><span class="nav-icon">🔬</span>Proyek STEM</button>
+      <button class="nav-item" onclick="gotoPage('materi')"><span class="nav-icon">📖</span>Materi</button>
+      <button class="nav-item" onclick="gotoPage('kalkulator')"><span class="nav-icon">🧮</span>Kalkulator</button>
+      <button class="nav-item" onclick="gotoPage('geogebra')"><span class="nav-icon">📊</span>GeoGebra</button>
+      <button class="nav-item" onclick="gotoPage('video')"><span class="nav-icon">🎬</span>Video</button>
+      <button class="nav-item" onclick="gotoPage('kuis')"><span class="nav-icon">🧠</span>Kuis</button>
+      <button class="nav-item" onclick="gotoPage('sites')"><span class="nav-icon">🌐</span>Panduan Sites</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════ BERANDA ════════ -->
+<div class="page active" id="p-beranda">
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <span class="pill pill-green">STEM · Kelas 9</span>
+      <span class="pill pill-blue">Semester Genap</span>
+      <span class="pill pill-orange">Kurikulum Merdeka</span>
+    </div>
+    <h1>Transformasi Geometri<br><span style="color:var(--aksen)">di Dunia Nyata</span></h1>
+    <p>E-modul berbasis STEM yang menghubungkan translasi, refleksi, rotasi, dan dilatasi dengan teknologi, rekayasa, dan sains. Belajar matematika dengan konteks nyata yang relevan!</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Jenis Transformasi</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Proyek STEM</div></div>
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Embed Interaktif</div></div>
+      <div class="stat"><div class="stat-num">20</div><div class="stat-label">Soal Evaluasi</div></div>
+    </div>
+  </div>
+
+  <div class="sec-title">🔬 Mengapa Pendekatan STEM?</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">🔭</div><div><div class="card-title">Science</div><div class="card-sub">Koneksi dengan alam & fisika</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);line-height:1.7">Refleksi cahaya pada cermin dan lensa, simetri kristal dalam mineralogi, dan pola geometris di alam menggunakan prinsip transformasi.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-blue">💻</div><div><div class="card-title">Technology</div><div class="card-sub">Transformasi dalam dunia digital</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);line-height:1.7">Grafis komputer, animasi game, Google Maps, dan desain CAD semuanya menggunakan algoritma transformasi geometri setiap detiknya.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-orange">⚙️</div><div><div class="card-title">Engineering</div><div class="card-sub">Rekayasa & desain struktural</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);line-height:1.7">Arsitek menggunakan dilatasi untuk skala denah bangunan. Insinyur menggunakan rotasi untuk mekanisme roda gigi dan motor.</p>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-purple">📐</div><div><div class="card-title">Mathematics</div><div class="card-sub">Fondasi aljabar & geometri</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);line-height:1.7">Transformasi membentuk dasar aljabar linear, matriks transformasi, dan bidang koordinat — fondasi matematika tingkat lanjut.</p>
+    </div>
+  </div>
+
+  <div class="sec-title">📋 Kompetensi & Tujuan Pembelajaran</div>
+  <div class="card">
+    <ul class="steps">
+      <li class="step"><div class="step-n">KD</div><div class="step-body"><strong>3.5</strong> Menjelaskan transformasi geometri (refleksi, translasi, rotasi, dilatasi) yang dihubungkan dengan masalah kontekstual berbasis STEM</div></li>
+      <li class="step"><div class="step-n">KD</div><div class="step-body"><strong>4.5</strong> Menyelesaikan masalah kontekstual yang berkaitan dengan transformasi geometri menggunakan pendekatan ilmiah dan teknologi</div></li>
+      <li class="step"><div class="step-n">P1</div><div class="step-body">Mengidentifikasi transformasi geometri dalam fenomena sains dan teknologi nyata</div></li>
+      <li class="step"><div class="step-n">P2</div><div class="step-body">Mengaplikasikan rumus transformasi untuk menyelesaikan masalah rekayasa sederhana</div></li>
+      <li class="step"><div class="step-n">P3</div><div class="step-body">Merancang proyek mini menggunakan konsep transformasi geometri dengan alat digital (GeoGebra)</div></li>
+    </ul>
+  </div>
+
+  <div class="info stem"><div class="info-icon">🚀</div><div>E-modul ini dirancang agar dapat <strong>disalin langsung ke Google Sites</strong>. Setiap bagian embed tersedia dalam format yang siap ditempel. Lihat tab <strong>Panduan Sites</strong> untuk instruksi lengkap.</div></div>
+</div>
+</div>
+
+<!-- ════════ PROYEK STEM ════════ -->
+<div class="page" id="p-stem">
+<div class="container">
+  <div class="hero" style="padding:28px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-green">PROJECT-BASED LEARNING</span></div>
+    <h1 style="font-size:1.6rem">6 Proyek STEM Transformasi Geometri</h1>
+    <p>Setiap proyek menghubungkan konsep matematika dengan aplikasi nyata di bidang sains, teknologi, dan rekayasa.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="stem-card green" onclick="gotoPage('materi');switchMateri('translasi')">
+      <span class="pill pill-green" style="font-size:10px">TRANSLASI</span>
+      <h3>🚁 Sistem Navigasi Drone</h3>
+      <p>Pelajari bagaimana drone menggunakan vektor translasi untuk berpindah dari satu titik ke titik lain secara presisi dalam sistem koordinat GPS.</p>
+      <div class="stem-context">SCIENCE: fisika gerak · TECH: GPS · ENG: navigasi · MATH: vektor</div>
+    </div>
+    <div class="stem-card blue" onclick="gotoPage('materi');switchMateri('refleksi')">
+      <span class="pill pill-blue" style="font-size:10px">REFLEKSI</span>
+      <h3>🔭 Panel Surya & Refleksi Cahaya</h3>
+      <p>Optimalkan sudut cermin pada sistem pemfokus cahaya matahari (heliostats) menggunakan prinsip refleksi untuk menghasilkan energi maksimal.</p>
+      <div class="stem-context">SCIENCE: optik · TECH: energi surya · ENG: heliostats · MATH: refleksi</div>
+    </div>
+    <div class="stem-card orange" onclick="gotoPage('materi');switchMateri('rotasi')">
+      <span class="pill pill-orange" style="font-size:10px">ROTASI</span>
+      <h3>⚙️ Mekanisme Roda Gigi Mesin</h3>
+      <p>Analisis perputaran gear dalam mesin dan kendaraan. Hitung sudut putaran dan posisi titik pada roda gigi menggunakan rotasi.</p>
+      <div class="stem-context">SCIENCE: mekanika · TECH: mesin · ENG: transmisi · MATH: rotasi</div>
+    </div>
+    <div class="stem-card purple" onclick="gotoPage('materi');switchMateri('dilatasi')">
+      <span class="pill pill-purple" style="font-size:10px">DILATASI</span>
+      <h3>🏗️ Denah Arsitektur & Skala</h3>
+      <p>Arsitek menggunakan dilatasi untuk membuat denah bangunan dalam skala. Pelajari cara menghitung ukuran asli dari gambar skala.</p>
+      <div class="stem-context">SCIENCE: geometri · TECH: CAD · ENG: arsitektur · MATH: dilatasi</div>
+    </div>
+    <div class="stem-card green" onclick="gotoPage('materi');switchMateri('komposisi')">
+      <span class="pill pill-green" style="font-size:10px">KOMPOSISI</span>
+      <h3>🎮 Animasi Karakter Game 2D</h3>
+      <p>Desainer game menggunakan komposisi transformasi untuk menggerakkan, memutar, dan menskalakan karakter. Buat animasi sederhana!</p>
+      <div class="stem-context">SCIENCE: geometri · TECH: pemrograman · ENG: game dev · MATH: komposisi</div>
+    </div>
+    <div class="stem-card blue">
+      <span class="pill pill-blue" style="font-size:10px">PROYEK MINI</span>
+      <h3>🗺️ Peta Digital & GIS</h3>
+      <p>Google Maps menggunakan translasi, rotasi, dan dilatasi setiap kali Anda geser, putar, atau zoom peta. Eksplorasi matematika di baliknya!</p>
+      <div class="stem-context">SCIENCE: geografi · TECH: GIS · ENG: pemetaan · MATH: semua transformasi</div>
+    </div>
+  </div>
+
+  <div class="sec-title">📋 Rubrik Penilaian Proyek STEM</div>
+  <div class="card">
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Aspek</th><th>Bobot</th><th>Indikator</th></tr>
+        <tr><td><strong>Penguasaan Konsep</strong></td><td class="td-code">30%</td><td>Ketepatan penggunaan rumus transformasi</td></tr>
+        <tr><td><strong>Koneksi STEM</strong></td><td class="td-code">25%</td><td>Relevansi dengan konteks sains/teknologi</td></tr>
+        <tr><td><strong>Penggunaan GeoGebra</strong></td><td class="td-code">20%</td><td>Visualisasi digital yang tepat dan kreatif</td></tr>
+        <tr><td><strong>Presentasi</strong></td><td class="td-code">15%</td><td>Kejelasan penjelasan dan komunikasi</td></tr>
+        <tr><td><strong>Kreativitas</strong></td><td class="td-code">10%</td><td>Inovasi dan orisinalitas pendekatan</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ MATERI ════════ -->
+<div class="page" id="p-materi">
+<div class="container">
+  <div class="materi-tabs" id="materi-tab-bar">
+    <button class="m-tab active" onclick="switchMateri('translasi')">➡️ Translasi</button>
+    <button class="m-tab" onclick="switchMateri('refleksi')">🪞 Refleksi</button>
+    <button class="m-tab" onclick="switchMateri('rotasi')">🔄 Rotasi</button>
+    <button class="m-tab" onclick="switchMateri('dilatasi')">🔍 Dilatasi</button>
+    <button class="m-tab" onclick="switchMateri('komposisi')">🔗 Komposisi</button>
+  </div>
+
+  <!-- TRANSLASI -->
+  <div class="m-panel active" id="mp-translasi">
+    <div class="context-banner">
+      <div class="context-icon">🚁</div>
+      <div class="context-body">
+        <h4>STEM Context · Navigasi Drone</h4>
+        <p>Drone militer dan sipil menggunakan vektor translasi untuk merencanakan jalur terbang. Sistem autopilot menghitung perpindahan koordinat setiap 0.1 detik menggunakan rumus translasi.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">📐</div><div><div class="card-title">Definisi Translasi</div></div></div>
+      <p style="font-size:14px;color:var(--teks2);line-height:1.7;margin-bottom:12px">Translasi adalah transformasi yang memindahkan setiap titik sejauh <em>a</em> satuan pada sumbu-x dan <em>b</em> satuan pada sumbu-y dengan <strong>arah dan jarak yang sama</strong>.</p>
+      <div class="formula">
+        P(x, y) <span style="color:var(--teks3)">—T(a,b)→</span> P'(x+a, y+b)
+        <small>a = komponen horizontal · b = komponen vertikal · T = vektor translasi</small>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">🚁</div><div><div class="card-title">Contoh Kontekstual</div><div class="card-sub">Drone bergerak dari titik A ke titik B</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);margin-bottom:12px">Sebuah drone berada di koordinat A(2, 3) dalam sistem grid lapangan. Drone diperintahkan bergerak 5 meter ke timur dan 4 meter ke utara.</p>
+      <ul class="steps">
+        <li class="step"><div class="step-n">1</div><div class="step-body"><strong>Identifikasi:</strong> Titik asal A(2, 3), vektor T(5, 4)</div></li>
+        <li class="step"><div class="step-n">2</div><div class="step-body"><strong>Hitung:</strong> A'(2+5, 3+4) = A'(7, 7)</div></li>
+        <li class="step"><div class="step-n">3</div><div class="step-body"><strong>Verifikasi jarak:</strong> d = √((5)²+(4)²) = √41 ≈ 6.4 meter</div></li>
+      </ul>
+      <div class="info tip"><div class="info-icon">✅</div><div>Drone mendarat di koordinat <strong>A'(7, 7)</strong>, berjarak ~6.4 meter dari titik awal.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">📋</div><div><div class="card-title">Tabel Translasi</div></div></div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Titik Asal</th><th>Vektor T(a,b)</th><th>Bayangan</th><th>Aplikasi STEM</th></tr>
+          <tr><td class="td-code">A(2, 5)</td><td class="td-code">T(4, 2)</td><td class="td-result">A'(6, 7)</td><td style="font-size:12px;color:var(--teks3)">Jalur drone</td></tr>
+          <tr><td class="td-code">B(-1, 3)</td><td class="td-code">T(3, -2)</td><td class="td-result">B'(2, 1)</td><td style="font-size:12px;color:var(--teks3)">Navigasi robot</td></tr>
+          <tr><td class="td-code">C(0, -4)</td><td class="td-code">T(-2, 6)</td><td class="td-result">C'(-2, 2)</td><td style="font-size:12px;color:var(--teks3)">Kapal selam</td></tr>
+          <tr><td class="td-code">D(5, 0)</td><td class="td-code">T(-3, -1)</td><td class="td-result">D'(2, -1)</td><td style="font-size:12px;color:var(--teks3)">Satelit orbit</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- REFLEKSI -->
+  <div class="m-panel" id="mp-refleksi">
+    <div class="context-banner">
+      <div class="context-icon">☀️</div>
+      <div class="context-body">
+        <h4>STEM Context · Energi Surya</h4>
+        <p>Pembangkit listrik tenaga surya terpusat (CSP) menggunakan ratusan cermin (heliostats) yang dihitung sudut refleksinya menggunakan geometri refleksi untuk memfokuskan cahaya ke satu titik.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-blue">📐</div><div><div class="card-title">Rumus Refleksi Lengkap</div></div></div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Sumbu Cermin</th><th>P(x, y) →</th><th>P'</th><th>Aplikasi</th></tr>
+          <tr><td><strong>Sumbu-x (y=0)</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(x, -y)</td><td style="font-size:12px;color:var(--teks3)">Gelombang air</td></tr>
+          <tr><td><strong>Sumbu-y (x=0)</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(-x, y)</td><td style="font-size:12px;color:var(--teks3)">Cermin datar</td></tr>
+          <tr><td><strong>y = x</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(y, x)</td><td style="font-size:12px;color:var(--teks3)">Cermin 45°</td></tr>
+          <tr><td><strong>y = -x</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(-y, -x)</td><td style="font-size:12px;color:var(--teks3)">Prisma optik</td></tr>
+          <tr><td><strong>Titik O(0,0)</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(-x, -y)</td><td style="font-size:12px;color:var(--teks3)">Pusat simetri</td></tr>
+          <tr><td><strong>x = h</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(2h-x, y)</td><td style="font-size:12px;color:var(--teks3)">Garis vertikal</td></tr>
+          <tr><td><strong>y = k</strong></td><td class="td-code">P(x, y)</td><td class="td-result">P'(x, 2k-y)</td><td style="font-size:12px;color:var(--teks3)">Garis horizontal</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="info note"><div class="info-icon">💡</div><div>Hukum refleksi optik: <strong>sudut datang = sudut pantul</strong> — sama persis dengan prinsip geometri refleksi di matematika!</div></div>
+  </div>
+
+  <!-- ROTASI -->
+  <div class="m-panel" id="mp-rotasi">
+    <div class="context-banner">
+      <div class="context-icon">⚙️</div>
+      <div class="context-body">
+        <h4>STEM Context · Mekanisme Roda Gigi</h4>
+        <p>Roda gigi pada sepeda motor dan mesin industri menggunakan prinsip rotasi. Kecepatan dan arah putaran dihitung dengan rumus rotasi, di mana sudut putaran menentukan posisi gigi selanjutnya.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-orange">📐</div><div><div class="card-title">Rumus Rotasi Terhadap O(0,0)</div></div></div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Sudut (θ)</th><th>Arah</th><th>P(x,y) →</th><th>P'</th></tr>
+          <tr><td>90°</td><td>↺ Berlawanan JJ</td><td class="td-code">P(x, y)</td><td class="td-result">P'(-y, x)</td></tr>
+          <tr><td>90°</td><td>↻ Searah JJ</td><td class="td-code">P(x, y)</td><td class="td-result">P'(y, -x)</td></tr>
+          <tr><td>180°</td><td>Keduanya sama</td><td class="td-code">P(x, y)</td><td class="td-result">P'(-x, -y)</td></tr>
+          <tr><td>270° ↺</td><td>= 90° ↻</td><td class="td-code">P(x, y)</td><td class="td-result">P'(y, -x)</td></tr>
+          <tr><td>360°</td><td>—</td><td class="td-code">P(x, y)</td><td class="td-result">P'(x, y)</td></tr>
+        </table>
+      </div>
+      <div class="formula" style="font-size:13px">
+        Rotasi umum terhadap (a,b) dengan sudut θ:<br>
+        x' = a + (x−a)cosθ − (y−b)sinθ<br>
+        y' = b + (x−a)sinθ + (y−b)cosθ
+        <small>Positif θ = berlawanan jarum jam · JJ = Jarum Jam</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- DILATASI -->
+  <div class="m-panel" id="mp-dilatasi">
+    <div class="context-banner">
+      <div class="context-icon">🏗️</div>
+      <div class="context-body">
+        <h4>STEM Context · Denah Arsitektur</h4>
+        <p>Arsitek membuat denah rumah dengan skala 1:100 (k = 0.01) artinya 1 cm di gambar = 100 cm = 1 meter di bangunan nyata. Semua perhitungan ukuran menggunakan rumus dilatasi.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-purple">📐</div><div><div class="card-title">Rumus Dilatasi</div></div></div>
+      <div class="formula">D[O, k]: P(x, y) → P'(kx, ky)<small>k = faktor skala · O(0,0) = pusat dilatasi</small></div>
+      <div class="formula" style="background:rgba(155,89,182,0.08);border-color:rgba(155,89,182,0.3);color:#C084FC">
+        D[(a,b), k]: P'(a + k(x−a), b + k(y−b))
+        <small>Pusat dilatasi di titik sembarang (a, b)</small>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-purple">📊</div><div><div class="card-title">Jenis Faktor Skala</div></div></div>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Nilai k</th><th>Jenis</th><th>Efek Visual</th><th>Contoh STEM</th></tr>
+          <tr><td class="td-code">k > 1</td><td><span class="pill pill-green" style="font-size:11px">Pembesaran</span></td><td>Bangun membesar</td><td>Zoom peta, teleskop</td></tr>
+          <tr><td class="td-code">0 &lt; k &lt; 1</td><td><span class="pill pill-blue" style="font-size:11px">Pengecilan</span></td><td>Bangun mengecil</td><td>Miniatur, skala denah</td></tr>
+          <tr><td class="td-code">k = 1</td><td>Identitas</td><td>Tidak berubah</td><td>Salin 1:1</td></tr>
+          <tr><td class="td-code">k &lt; 0</td><td><span class="pill pill-orange" style="font-size:11px">Balik + skala</span></td><td>Terbalik dari pusat</td><td>Lensa cembung</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- KOMPOSISI -->
+  <div class="m-panel" id="mp-komposisi">
+    <div class="context-banner">
+      <div class="context-icon">🎮</div>
+      <div class="context-body">
+        <h4>STEM Context · Animasi Game 2D</h4>
+        <p>Dalam game engine (Unity, Godot), karakter 2D digerakkan menggunakan komposisi transformasi: pertama dirotasi agar menghadap arah tujuan, kemudian ditranslasikan, dan diskalakan (dilatasi) sesuai zoom kamera.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">📐</div><div><div class="card-title">Komposisi Transformasi</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);margin-bottom:12px;line-height:1.7">Komposisi transformasi adalah penerapan dua atau lebih transformasi secara berurutan. Urutan transformasi <strong>sangat mempengaruhi hasil akhir!</strong></p>
+      <div class="info warn"><div class="info-icon">⚠️</div><div>T₁ kemudian T₂ ≠ T₂ kemudian T₁ — urutan komposisi transformasi tidak bersifat komutatif!</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-green">📝</div><div><div class="card-title">Contoh Komposisi</div></div></div>
+      <p style="font-size:13px;color:var(--teks2);margin-bottom:12px">Titik A(2, 1): pertama refleksi terhadap sumbu-y, kemudian rotasi 90° berlawanan jarum jam.</p>
+      <ul class="steps">
+        <li class="step"><div class="step-n">T₁</div><div class="step-body"><strong>Refleksi sumbu-y:</strong> A(2,1) → A₁(-2, 1)</div></li>
+        <li class="step"><div class="step-n">T₂</div><div class="step-body"><strong>Rotasi 90° ↺:</strong> A₁(-2,1) → A'(-1, -2)<br><small style="color:var(--teks3)">Rumus: P'(-y, x) = P'(-1, -2)</small></div></li>
+        <li class="step"><div class="step-n">✓</div><div class="step-body">Hasil akhir: <strong style="color:var(--aksen)">A'(-1, -2)</strong></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ KALKULATOR ════════ -->
+<div class="page" id="p-kalkulator">
+<div class="container">
+  <div class="hero" style="padding:24px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-green">INTERAKTIF</span></div>
+    <h1 style="font-size:1.5rem">Kalkulator Transformasi</h1>
+    <p>Masukkan koordinat dan parameter transformasi — hasil dihitung secara otomatis dengan langkah-langkah penyelesaian.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-green">🧮</div><div><div class="card-title">Pilih Jenis Transformasi</div></div></div>
+    <div class="input-group">
+      <label>Jenis Transformasi</label>
+      <select id="kalk-jenis" onchange="updateKalkulatorUI()">
+        <option value="translasi">➡️ Translasi</option>
+        <option value="refleksi">🪞 Refleksi</option>
+        <option value="rotasi">🔄 Rotasi</option>
+        <option value="dilatasi">🔍 Dilatasi</option>
+      </select>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="input-group">
+          <label>Koordinat X titik asal</label>
+          <input type="number" id="k-x" value="3" placeholder="x">
+        </div>
+        <div class="input-group">
+          <label>Koordinat Y titik asal</label>
+          <input type="number" id="k-y" value="4" placeholder="y">
+        </div>
+      </div>
+      <div id="kalk-params">
+        <div class="input-group">
+          <label id="p1-label">Nilai a (geser-x)</label>
+          <input type="number" id="k-p1" value="2" placeholder="a">
+        </div>
+        <div class="input-group" id="p2-group">
+          <label id="p2-label">Nilai b (geser-y)</label>
+          <input type="number" id="k-p2" value="3" placeholder="b">
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="hitungTransformasi()">🔢 Hitung Sekarang</button>
+  </div>
+
+  <div class="card" id="hasil-kalk" style="display:none">
+    <div class="card-header"><div class="card-icon ci-green">📊</div><div><div class="card-title">Hasil Perhitungan</div></div></div>
+    <div class="calc-grid">
+      <div class="result-box">
+        <div class="result-title">Titik Asal</div>
+        <div class="result-val" id="res-asal">P(3, 4)</div>
+      </div>
+      <div class="result-box" style="border-color:rgba(0,102,255,0.3)">
+        <div class="result-title">Bayangan</div>
+        <div class="result-val" style="color:#60A5FA" id="res-bayangan">P'(5, 7)</div>
+      </div>
+    </div>
+    <div class="result-box" style="border-color:rgba(0,200,150,0.2);margin-top:0">
+      <div class="result-title">Langkah Penyelesaian</div>
+      <div id="res-langkah" style="color:var(--teks2);font-size:13px;line-height:2;font-family:var(--font)"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ GEOGEBRA ════════ -->
+<div class="page" id="p-geogebra">
+<div class="container">
+  <div class="hero" style="padding:24px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-blue">GEOGEBRA INTERAKTIF</span></div>
+    <h1 style="font-size:1.5rem">Simulasi Visual Transformasi</h1>
+    <p>Eksplorasi transformasi geometri secara interaktif. Geser titik, ubah parameter, dan amati perubahan secara real-time.</p>
+  </div>
+
+  <div class="materi-tabs" id="gg-tab-bar">
+    <button class="m-tab active" onclick="switchGG('translasi')">➡️ Translasi</button>
+    <button class="m-tab" onclick="switchGG('refleksi')">🪞 Refleksi</button>
+    <button class="m-tab" onclick="switchGG('rotasi')">🔄 Rotasi</button>
+    <button class="m-tab" onclick="switchGG('dilatasi')">🔍 Dilatasi</button>
+  </div>
+
+  <div class="m-panel active" id="gg-translasi">
+    <div class="card">
+      <div class="embed-bar">
+        <div class="embed-dot" style="background:#EF4444"></div>
+        <div class="embed-dot" style="background:#F59E0B;margin-left:4px"></div>
+        <div class="embed-dot" style="background:#22C55E;margin-left:4px"></div>
+        <span class="embed-label-text" style="margin-left:12px">GeoGebra — Simulasi Translasi Titik & Bangun</span>
+        <span class="embed-badge gg-badge" style="margin-left:auto">GeoGebra</span>
+      </div>
+      <div class="embed-gg">
+        <iframe src="https://www.geogebra.org/material/iframe/id/jgd8fqyb/width/800/height/440/border/232B3E/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" allowfullscreen title="Simulasi Translasi GeoGebra"></iframe>
+      </div>
+      <div class="info tip" style="margin:10px 0 0"><div class="info-icon">🖱️</div><div>Geser titik biru untuk memindahkan bangun. Ubah nilai a dan b di slider untuk mengatur vektor translasi secara dinamis.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-icon ci-blue">🔗</div><div><div class="card-title">Link GeoGebra Translasi Pilihan</div></div></div>
+      <ul class="link-list">
+        <li><span class="lnum">1</span><a href="https://www.geogebra.org/m/jgd8fqyb" target="_blank">Translasi Titik Interaktif</a> — eksplorasi vektor pergeseran</li>
+        <li><span class="lnum">2</span><a href="https://www.geogebra.org/m/xyznmtqv" target="_blank">Translasi Segitiga</a> — visualisasi bangun datar</li>
+        <li><span class="lnum">3</span><a href="https://www.geogebra.org/m/translation3d" target="_blank">Translasi 3D</a> — untuk eksplorasi lanjutan</li>
+      </ul>
+    </div>
+    <div class="info note"><div class="info-icon">💡</div><div><strong>Cara embed ke Google Sites:</strong> Salin URL GeoGebra → di Sites klik Insert → Embed → tempel URL. Ubah ID dalam URL (mis. <code>jgd8fqyb</code>) dengan ID materi GeoGebra Anda sendiri.</div></div>
+  </div>
+
+  <div class="m-panel" id="gg-refleksi">
+    <div class="card">
+      <div class="embed-bar">
+        <div class="embed-dot" style="background:#EF4444"></div><div class="embed-dot" style="background:#F59E0B;margin-left:4px"></div><div class="embed-dot" style="background:#22C55E;margin-left:4px"></div>
+        <span class="embed-label-text" style="margin-left:12px">GeoGebra — Simulasi Refleksi / Pencerminan</span>
+        <span class="embed-badge gg-badge" style="margin-left:auto">GeoGebra</span>
+      </div>
+      <div class="embed-gg">
+        <iframe src="https://www.geogebra.org/material/iframe/id/reflekcio/width/800/height/440/border/232B3E/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" allowfullscreen title="Simulasi Refleksi GeoGebra"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-panel" id="gg-rotasi">
+    <div class="card">
+      <div class="embed-bar">
+        <div class="embed-dot" style="background:#EF4444"></div><div class="embed-dot" style="background:#F59E0B;margin-left:4px"></div><div class="embed-dot" style="background:#22C55E;margin-left:4px"></div>
+        <span class="embed-label-text" style="margin-left:12px">GeoGebra — Simulasi Rotasi dengan Slider Sudut</span>
+        <span class="embed-badge gg-badge" style="margin-left:auto">GeoGebra</span>
+      </div>
+      <div class="embed-gg">
+        <iframe src="https://www.geogebra.org/material/iframe/id/rotation-interactive/width/800/height/440/border/232B3E/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" allowfullscreen title="Simulasi Rotasi GeoGebra"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-panel" id="gg-dilatasi">
+    <div class="card">
+      <div class="embed-bar">
+        <div class="embed-dot" style="background:#EF4444"></div><div class="embed-dot" style="background:#F59E0B;margin-left:4px"></div><div class="embed-dot" style="background:#22C55E;margin-left:4px"></div>
+        <span class="embed-label-text" style="margin-left:12px">GeoGebra — Simulasi Dilatasi & Faktor Skala</span>
+        <span class="embed-badge gg-badge" style="margin-left:auto">GeoGebra</span>
+      </div>
+      <div class="embed-gg">
+        <iframe src="https://www.geogebra.org/material/iframe/id/dilation-scale/width/800/height/440/border/232B3E/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" allowfullscreen title="Simulasi Dilatasi GeoGebra"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ VIDEO ════════ -->
+<div class="page" id="p-video">
+<div class="container">
+  <div class="hero" style="padding:24px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-orange">YOUTUBE · PEMBELAJARAN</span></div>
+    <h1 style="font-size:1.5rem">Video Pembelajaran Terintegrasi</h1>
+    <p>Koleksi video YouTube terpilih untuk setiap topik. Ganti Video ID di URL untuk menyesuaikan dengan video pilihan Anda.</p>
+  </div>
+
+  <div class="sec-title">🎬 Video Materi Utama</div>
+
+  <div class="card">
+    <div class="embed-bar">
+      <div class="embed-dot" style="background:#EF4444"></div><div class="embed-dot" style="background:#F59E0B;margin-left:4px"></div><div class="embed-dot" style="background:#22C55E;margin-left:4px"></div>
+      <span class="embed-label-text" style="margin-left:12px">Pengantar Transformasi Geometri Kelas 9</span>
+      <span class="embed-badge yt-badge" style="margin-left:auto">▶ YouTube</span>
+    </div>
+    <div class="embed-yt">
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID_TRANSLASI?rel=0&modestbranding=1" title="Transformasi Geometri Kelas 9" allowfullscreen></iframe>
+    </div>
+    <div class="info tip" style="margin:10px 0 0"><div class="info-icon">💡</div><div>Ganti <code>VIDEO_ID_TRANSLASI</code> dengan ID video YouTube. ID ada di URL setelah <code>watch?v=</code>. Contoh: <code>https://youtube.com/watch?v=<strong>dQw4w9WgXcQ</strong></code></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="embed-bar"><span class="embed-label-text">➡️ Translasi</span><span class="embed-badge yt-badge" style="margin-left:auto">▶ YT</span></div>
+      <div class="embed-yt"><iframe src="https://www.youtube.com/embed/VIDEO_ID_TRANSLASI?rel=0" title="Translasi" allowfullscreen></iframe></div>
+    </div>
+    <div class="card">
+      <div class="embed-bar"><span class="embed-label-text">🪞 Refleksi</span><span class="embed-badge yt-badge" style="margin-left:auto">▶ YT</span></div>
+      <div class="embed-yt"><iframe src="https://www.youtube.com/embed/VIDEO_ID_REFLEKSI?rel=0" title="Refleksi" allowfullscreen></iframe></div>
+    </div>
+    <div class="card">
+      <div class="embed-bar"><span class="embed-label-text">🔄 Rotasi</span><span class="embed-badge yt-badge" style="margin-left:auto">▶ YT</span></div>
+      <div class="embed-yt"><iframe src="https://www.youtube.com/embed/VIDEO_ID_ROTASI?rel=0" title="Rotasi" allowfullscreen></iframe></div>
+    </div>
+    <div class="card">
+      <div class="embed-bar"><span class="embed-label-text">🔍 Dilatasi</span><span class="embed-badge yt-badge" style="margin-left:auto">▶ YT</span></div>
+      <div class="embed-yt"><iframe src="https://www.youtube.com/embed/VIDEO_ID_DILATASI?rel=0" title="Dilatasi" allowfullscreen></iframe></div>
+    </div>
+  </div>
+
+  <div class="sec-title">🔍 Cari Video yang Tepat</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-orange">🔗</div><div><div class="card-title">Link Pencarian YouTube</div></div></div>
+    <ul class="link-list">
+      <li><span>▶</span><a href="https://www.youtube.com/results?search_query=translasi+geometri+kelas+9+SMP" target="_blank">Translasi Geometri Kelas 9 SMP</a></li>
+      <li><span>▶</span><a href="https://www.youtube.com/results?search_query=refleksi+pencerminan+matematika+kelas+9" target="_blank">Refleksi / Pencerminan Matematika Kelas 9</a></li>
+      <li><span>▶</span><a href="https://www.youtube.com/results?search_query=rotasi+matematika+SMP+kelas+9" target="_blank">Rotasi Matematika SMP Kelas 9</a></li>
+      <li><span>▶</span><a href="https://www.youtube.com/results?search_query=dilatasi+pembesaran+matematika+kelas+9" target="_blank">Dilatasi / Pembesaran Kelas 9</a></li>
+      <li><span>▶</span><a href="https://www.youtube.com/results?search_query=transformasi+STEM+matematika+kontekstual" target="_blank">Transformasi STEM Kontekstual</a></li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ════════ KUIS ════════ -->
+<div class="page" id="p-kuis">
+<div class="container">
+  <div class="hero" style="padding:24px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-green">EVALUASI · 10 SOAL</span></div>
+    <h1 style="font-size:1.5rem">Kuis Transformasi Geometri STEM</h1>
+    <p>Soal mencakup konsep murni dan konteks STEM nyata. Jawab semua soal untuk melihat skor Anda.</p>
+  </div>
+
+  <div id="kuis-section">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:0%"></div></div>
+      <div class="progress-text" id="q-info">0 / 10 soal terjawab</div>
+    </div>
+    <div id="q-container"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="submitKuis()">✅ Lihat Hasil</button>
+      <button class="btn btn-secondary" onclick="resetKuis()">🔄 Ulangi</button>
+    </div>
+  </div>
+
+  <div id="hasil-section" style="display:none">
+    <div class="score-hero">
+      <div class="score-circle" id="score-circle">
+        <div class="score-inner">
+          <div class="score-num" id="score-num">0</div>
+          <div class="score-label">NILAI</div>
+        </div>
+      </div>
+      <p id="score-predikat" style="color:var(--teks2);font-size:15px"></p>
+      <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="resetKuis()">🔄 Coba Lagi</button>
+        <button class="btn btn-secondary" onclick="gotoPage('materi')">📖 Ulangi Materi</button>
+      </div>
+    </div>
+    <div id="rekap-kuis" style="margin-top:16px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ PANDUAN SITES ════════ -->
+<div class="page" id="p-sites">
+<div class="container">
+  <div class="hero" style="padding:24px 28px">
+    <div class="hero-eyebrow"><span class="pill pill-green">PANDUAN LENGKAP</span></div>
+    <h1 style="font-size:1.5rem">Cara Edit & Deploy ke Google Sites</h1>
+    <p>Ikuti panduan ini untuk mempublikasikan e-modul ke Google Sites. File HTML ini dapat diedit langsung dan setiap bagian dapat di-embed terpisah.</p>
+  </div>
+
+  <div class="info warn"><div class="info-icon">⚠️</div><div><strong>Penting:</strong> Google Sites tidak mendukung upload file HTML langsung. Gunakan metode embed iframe atau simpan di hosting seperti GitHub Pages, Netlify, atau Google Drive (lihat langkah di bawah).</div></div>
+
+  <div class="sec-title">🚀 Opsi A — GitHub Pages (Gratis & Permanen)</div>
+  <div class="guide-step">
+    <div class="guide-num">1</div>
+    <div class="guide-body">
+      <h3>Buat akun GitHub & repository baru</h3>
+      <p>Buka <a href="https://github.com" target="_blank">github.com</a> → New Repository → beri nama "emodul-transformasi" → centang "Add README"</p>
+    </div>
+  </div>
+  <div class="guide-step">
+    <div class="guide-num">2</div>
+    <div class="guide-body">
+      <h3>Upload file HTML ini</h3>
+      <p>Di repository → klik "Add file" → "Upload files" → pilih file <strong>emodul_stem_transformasi.html</strong> → rename menjadi <strong>index.html</strong> → Commit changes</p>
+    </div>
+  </div>
+  <div class="guide-step">
+    <div class="guide-num">3</div>
+    <div class="guide-body">
+      <h3>Aktifkan GitHub Pages</h3>
+      <p>Settings → Pages → Source: "Deploy from branch" → Branch: main → folder: / (root) → Save. Tunggu 2-3 menit.</p>
+      <div class="code-block">URL akan jadi: https://USERNAME.github.io/emodul-transformasi</div>
+    </div>
+  </div>
+  <div class="guide-step">
+    <div class="guide-num">4</div>
+    <div class="guide-body">
+      <h3>Embed ke Google Sites</h3>
+      <p>Di Google Sites → Insert → Embed → masukkan URL GitHub Pages Anda → lebar 100%, tinggi 700px → Insert.</p>
+      <div class="code-block">&lt;iframe src="https://USERNAME.github.io/emodul-transformasi" width="100%" height="700" frameborder="0"&gt;&lt;/iframe&gt;</div>
+    </div>
+  </div>
+
+  <div class="sec-title">📝 Cara Edit Konten E-Modul</div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-green">🔧</div><div><div class="card-title">Bagian yang Perlu Diganti</div></div></div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Bagian</th><th>Cari teks ini</th><th>Ganti dengan</th></tr>
+        <tr><td>Video Translasi</td><td class="td-code">VIDEO_ID_TRANSLASI</td><td>ID video YouTube Anda</td></tr>
+        <tr><td>Video Refleksi</td><td class="td-code">VIDEO_ID_REFLEKSI</td><td>ID video YouTube Anda</td></tr>
+        <tr><td>Video Rotasi</td><td class="td-code">VIDEO_ID_ROTASI</td><td>ID video YouTube Anda</td></tr>
+        <tr><td>Video Dilatasi</td><td class="td-code">VIDEO_ID_DILATASI</td><td>ID video YouTube Anda</td></tr>
+        <tr><td>GeoGebra Translasi</td><td class="td-code">jgd8fqyb</td><td>ID materi GeoGebra Anda</td></tr>
+        <tr><td>GeoGebra Refleksi</td><td class="td-code">reflekcio</td><td>ID materi GeoGebra Anda</td></tr>
+        <tr><td>Nama Sekolah</td><td class="td-code">Kelas 9 SMP</td><td>Nama sekolah/kelas Anda</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-title">🏗️ Struktur Halaman Google Sites yang Disarankan</div>
+  <div class="grid-2">
+    <div class="card"><div class="card-header"><div class="card-icon ci-green">🏠</div><div><div class="card-title">Halaman: Beranda</div></div></div><p style="font-size:13px;color:var(--teks2)">KD, tujuan, peta konsep STEM, identitas modul</p></div>
+    <div class="card"><div class="card-header"><div class="card-icon ci-blue">📖</div><div><div class="card-title">Halaman: Materi</div></div></div><p style="font-size:13px;color:var(--teks2)">4 sub-halaman: Translasi, Refleksi, Rotasi, Dilatasi</p></div>
+    <div class="card"><div class="card-header"><div class="card-icon ci-orange">🔬</div><div><div class="card-title">Halaman: Proyek STEM</div></div></div><p style="font-size:13px;color:var(--teks2)">6 proyek kontekstual + rubrik penilaian</p></div>
+    <div class="card"><div class="card-header"><div class="card-icon ci-purple">🧠</div><div><div class="card-title">Halaman: Evaluasi</div></div></div><p style="font-size:13px;color:var(--teks2)">Google Forms kuis + link GeoGebra + lembar kerja</p></div>
+  </div>
+
+  <div class="info stem"><div class="info-icon">🌐</div><div>Gunakan <strong>Google Forms</strong> untuk kuis yang terintegrasi dengan Google Sheets (rekap nilai otomatis). Embed Forms di Sites: Insert → Drive → pilih form Anda.</div></div>
+</div>
+</div>
+
+<script>
+// ── PAGE NAVIGATION
+function gotoPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('p-'+id);
+  if(pg)pg.classList.add('active');
+  const pages=['beranda','stem','materi','kalkulator','geogebra','video','kuis','sites'];
+  const idx=pages.indexOf(id);
+  if(idx>=0)document.querySelectorAll('.nav-item')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── MATERI TABS
+function switchMateri(id){
+  document.querySelectorAll('#p-materi .m-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#materi-tab-bar .m-tab').forEach(b=>b.classList.remove('active'));
+  const ids=['translasi','refleksi','rotasi','dilatasi','komposisi'];
+  const idx=ids.indexOf(id);
+  const panel=document.getElementById('mp-'+id);
+  if(panel)panel.classList.add('active');
+  if(idx>=0){const tabs=document.querySelectorAll('#materi-tab-bar .m-tab');if(tabs[idx])tabs[idx].classList.add('active');}
+  gotoPage('materi');
+}
+
+// ── GEOGEBRA TABS
+function switchGG(id){
+  document.querySelectorAll('#p-geogebra .m-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#gg-tab-bar .m-tab').forEach(b=>b.classList.remove('active'));
+  const ids=['translasi','refleksi','rotasi','dilatasi'];
+  const idx=ids.indexOf(id);
+  const panel=document.getElementById('gg-'+id);
+  if(panel)panel.classList.add('active');
+  if(idx>=0){const tabs=document.querySelectorAll('#gg-tab-bar .m-tab');if(tabs[idx])tabs[idx].classList.add('active');}
+}
+
+// ── KALKULATOR
+function updateKalkulatorUI(){
+  const jenis=document.getElementById('kalk-jenis').value;
+  const l1=document.getElementById('p1-label');
+  const l2=document.getElementById('p2-label');
+  const g2=document.getElementById('p2-group');
+  const p1=document.getElementById('k-p1');
+  const p2=document.getElementById('k-p2');
+  if(jenis==='translasi'){l1.textContent='Nilai a (geser-x)';l2.textContent='Nilai b (geser-y)';g2.style.display='block';p1.value=2;p2.value=3;}
+  else if(jenis==='refleksi'){l1.textContent='Sumbu cermin (1=x, 2=y, 3=y=x, 4=y=-x, 5=O)';g2.style.display='none';p1.value=1;}
+  else if(jenis==='rotasi'){l1.textContent='Sudut rotasi (derajat, + = berlawanan JJ)';g2.style.display='none';p1.value=90;}
+  else if(jenis==='dilatasi'){l1.textContent='Faktor skala k';g2.style.display='none';p1.value=2;}
+  document.getElementById('hasil-kalk').style.display='none';
+}
+
+function hitungTransformasi(){
+  const jenis=document.getElementById('kalk-jenis').value;
+  const x=parseFloat(document.getElementById('k-x').value)||0;
+  const y=parseFloat(document.getElementById('k-y').value)||0;
+  const p1=parseFloat(document.getElementById('k-p1').value)||0;
+  const p2=parseFloat(document.getElementById('k-p2').value)||0;
+  let xp,yp,langkah='';
+  if(jenis==='translasi'){
+    xp=x+p1;yp=y+p2;
+    langkah=`Rumus: P'(x+a, y+b)\n= P'(${x}+${p1}, ${y}+${p2})\n= P'(${xp}, ${yp})`;
+  } else if(jenis==='refleksi'){
+    const sumbu=['sumbu-x','sumbu-y','y=x','y=-x','titik O(0,0)'];
+    const sn=Math.round(p1);
+    if(sn===1){xp=x;yp=-y;langkah=`Refleksi sumbu-x: P'(x, -y)\n= P'(${x}, ${-y})`;}
+    else if(sn===2){xp=-x;yp=y;langkah=`Refleksi sumbu-y: P'(-x, y)\n= P'(${-x}, ${y})`;}
+    else if(sn===3){xp=y;yp=x;langkah=`Refleksi y=x: P'(y, x)\n= P'(${y}, ${x})`;}
+    else if(sn===4){xp=-y;yp=-x;langkah=`Refleksi y=-x: P'(-y, -x)\n= P'(${-y}, ${-x})`;}
+    else{xp=-x;yp=-y;langkah=`Refleksi titik O: P'(-x, -y)\n= P'(${-x}, ${-y})`;}
+  } else if(jenis==='rotasi'){
+    const rad=p1*Math.PI/180;
+    xp=Math.round((x*Math.cos(rad)-y*Math.sin(rad))*1000)/1000;
+    yp=Math.round((x*Math.sin(rad)+y*Math.cos(rad))*1000)/1000;
+    langkah=`Rotasi θ=${p1}°:\nx' = x·cos${p1}° - y·sin${p1}°\n= ${x}·${Math.round(Math.cos(rad)*1000)/1000} - ${y}·${Math.round(Math.sin(rad)*1000)/1000}\n= ${xp}\n\ny' = x·sin${p1}° + y·cos${p1}°\n= ${yp}`;
+  } else {
+    xp=p1*x;yp=p1*y;
+    langkah=`Dilatasi k=${p1}:\nP'(kx, ky)\n= P'(${p1}·${x}, ${p1}·${y})\n= P'(${xp}, ${yp})`;
+  }
+  document.getElementById('res-asal').textContent=`P(${x}, ${y})`;
+  document.getElementById('res-bayangan').textContent=`P'(${xp}, ${yp})`;
+  document.getElementById('res-langkah').innerHTML=langkah.replace(/\n/g,'<br>');
+  document.getElementById('hasil-kalk').style.display='block';
+}
+
+// ── KUIS
+const soal=[
+  {q:"🚁 Drone berada di A(3,2). Drone bergerak dengan vektor T(4,-1). Posisi akhir drone adalah...",opts:["A'(7,1)","A'(7,3)","A'(-1,3)","A'(4,2)"],jwb:0,stem:"Translasi · Navigasi"},
+  {q:"☀️ Cermin panel surya berada di titik P(5,-3). Jika dicerminkan terhadap sumbu-x, posisi bayangannya adalah...",opts:["P'(-5,-3)","P'(5,3)","P'(-5,3)","P'(3,5)"],jwb:1,stem:"Refleksi · Optik"},
+  {q:"⚙️ Titik pada roda gigi Q(4,0) dirotasi 90° berlawanan jarum jam. Posisi barunya adalah...",opts:["Q'(0,4)","Q'(-4,0)","Q'(0,-4)","Q'(4,4)"],jwb:2,stem:"Rotasi · Mekanik"},
+  {q:"🏗️ Denah rumah skala 1:100. Panjang ruang tamu di denah = 3 cm. Panjang aslinya adalah...",opts:["3 cm","30 cm","300 cm","3000 cm"],jwb:2,stem:"Dilatasi · Arsitektur"},
+  {q:"💻 Dalam game 2D, karakter di titik R(2,-1) direfleksikan terhadap y=x. Koordinat R' adalah...",opts:["R'(2,-1)","R'(-2,1)","R'(-1,2)","R'(1,-2)"],jwb:2,stem:"Refleksi · Game Dev"},
+  {q:"Translasi T(a,b) menggeser P(1,2) ke P'(4,-1). Nilai a dan b adalah...",opts:["a=3, b=-3","a=-3, b=3","a=3, b=3","a=2, b=4"],jwb:0,stem:"Translasi"},
+  {q:"🔭 Titik S(6,4) didilatasi dengan faktor k=½ terhadap O(0,0). S' adalah...",opts:["S'(12,8)","S'(3,2)","S'(6,2)","S'(3,4)"],jwb:1,stem:"Dilatasi · Optik"},
+  {q:"Titik T(2,-3) dirotasi 180° terhadap O(0,0). T' adalah...",opts:["T'(2,3)","T'(-2,3)","T'(3,-2)","T'(-3,2)"],jwb:1,stem:"Rotasi"},
+  {q:"Bayangan titik M(3,4) oleh refleksi terhadap garis y=-x adalah...",opts:["M'(-3,-4)","M'(3,-4)","M'(-4,-3)","M'(4,3)"],jwb:2,stem:"Refleksi"},
+  {q:"🎮 Karakter game di A(1,2) pertama ditranslasikan T(3,1) lalu direfleksikan terhadap sumbu-x. Posisi akhir adalah...",opts:["A'(4,-3)","A'(4,3)","A'(-4,3)","A'(-4,-3)"],jwb:0,stem:"Komposisi · HOTS"},
+];
+
+let jwb=new Array(10).fill(-1);
+
+function renderKuis(){
+  const c=document.getElementById('q-container');
+  c.innerHTML='';
+  soal.forEach((s,i)=>{
+    const opts=s.opts.map((o,j)=>`<div class="opt" id="opt-${i}-${j}" onclick="pilihJawab(${i},${j})"><span class="opt-key">${String.fromCharCode(65+j)}</span>${o}</div>`).join('');
+    c.innerHTML+=`<div class="quiz-wrap"><div class="quiz-num">Soal ${i+1}/10 · <span style="color:var(--aksen)">${s.stem}</span></div><div class="quiz-q">${s.q}</div><div class="opts">${opts}</div></div>`;
+  });
+}
+
+function pilihJawab(i,j){
+  jwb[i]=j;
+  for(let k=0;k<4;k++){const el=document.getElementById(`opt-${i}-${k}`);if(el){el.classList.remove('selected');}}
+  const sel=document.getElementById(`opt-${i}-${j}`);
+  if(sel)sel.classList.add('selected');
+  const done=jwb.filter(v=>v>=0).length;
+  document.getElementById('q-progress').style.width=(done*10)+'%';
+  document.getElementById('q-info').textContent=`${done} / 10 soal terjawab`;
+}
+
+function submitKuis(){
+  let benar=0;
+  soal.forEach((s,i)=>{
+    for(let j=0;j<4;j++){
+      const el=document.getElementById(`opt-${i}-${j}`);
+      if(el){
+        el.classList.remove('selected','correct','wrong');
+        if(j===s.jwb)el.classList.add('correct');
+        else if(j===jwb[i])el.classList.add('wrong');
+      }
+    }
+    if(jwb[i]===s.jwb)benar++;
+  });
+  const nilai=benar*10;
+  const pct=benar/10;
+  document.getElementById('score-circle').style.setProperty('--p',`${pct*360}deg`);
+  document.getElementById('score-num').textContent=nilai;
+  let pred='';
+  if(nilai>=90)pred='🌟 Sangat Baik — Penguasaan materi transformasi STEM sangat baik!';
+  else if(nilai>=75)pred='✅ Baik — Pemahaman bagus. Lanjutkan eksplorasi proyek STEM!';
+  else if(nilai>=60)pred='📚 Cukup — Ulangi materi yang masih kurang, terutama konteks STEM.';
+  else pred='⚠️ Perlu Perbaikan — Pelajari kembali materi dan coba simulasi GeoGebra.';
+  document.getElementById('score-predikat').textContent=pred;
+  document.getElementById('kuis-section').style.display='none';
+  document.getElementById('hasil-section').style.display='block';
+}
+
+function resetKuis(){
+  jwb=new Array(10).fill(-1);
+  document.getElementById('q-progress').style.width='0%';
+  document.getElementById('q-info').textContent='0 / 10 soal terjawab';
+  document.getElementById('kuis-section').style.display='block';
+  document.getElementById('hasil-section').style.display='none';
+  renderKuis();
+}
+
+renderKuis();
+updateKalkulatorUI();
+</script>
+</body>
+</html>
